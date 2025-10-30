@@ -1,0 +1,22 @@
+# Fichiers binaires et archives
+*.o
+*.tar.*
+*.bz2
+*.gz
+*.xz
+*.iso
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
+# Dossiers de build
+build/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
