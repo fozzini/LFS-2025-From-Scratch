@@ -56,6 +56,7 @@ The goal is to understand how a GNU/Linux system works internally — from the i
 ## 📖 Documentation (Docs)
 
 📖 [Étape 1 / Step 1 — Préparation de l’environnement hôte](./docs/01-host-environment.md)
+📄 [Liste des 35 outils essentiels pour LFS](docs/35-outils-LFS.md)
 
 ---
 
