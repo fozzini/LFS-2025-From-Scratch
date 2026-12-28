@@ -1,76 +1,37 @@
-# 🧱 Linux From Scratch 2025 — Build Your Own Linux  
-### 🇫🇷 & 🇬🇧 Documentation bilingue (Français / English)
+# Linux From Scratch
 
-![Progress](https://img.shields.io/badge/Progress-1%2F7%20Étapes%20terminées%20%2F%201%2F7%20Steps%20Completed-green?style=for-the-badge&logo=linux)
+🇫🇷 Construire un système Linux complet à partir du code source, en suivant le livre [Linux From Scratch](https://www.linuxfromscratch.org/), et documenter chaque étape.
 
-## 🇫🇷 Présentation
+🇬🇧 Building a complete Linux system from source code, following the [Linux From Scratch](https://www.linuxfromscratch.org/) book, and documenting every step.
 
-Bienvenue dans **LFS-2025-From-Scratch**, un projet éducatif complet visant à construire un système Linux **entièrement compilé à la main**, depuis le code source.
+## Avancement / Progress
 
-L’objectif est d’apprendre comment un système GNU/Linux fonctionne en profondeur — de la toolchain initiale jusqu’au bootloader — tout en documentant chaque étape proprement.
+| Étape / Step | Statut / Status |
+|---|---|
+| 1. [Préparer l'hôte / Prepare the host](docs/01-host-environment.md) | ✅ Fait / Done |
+| 2. [Disque et montage / Disk and mount](docs/02-disk.md) | 🔧 En cours / In progress |
+| 3. Toolchain temporaire / Temporary toolchain | À venir / To do |
+| 4. Chroot | À venir / To do |
+| 5. Système de base / Base system | À venir / To do |
+| 6. Noyau et GRUB / Kernel and GRUB | À venir / To do |
+| 7. Premier démarrage / First boot | À venir / To do |
 
-### 🎯 Objectifs du projet
+## Démarrer / Get started
 
-- Comprendre les fondations d’un système Linux  
-- Compiler manuellement chaque composant (GCC, Glibc, Bash, etc.)  
-- Créer un environnement stable, reproductible et documenté  
-- Partager l’expérience sur GitHub  
+```bash
+git clone https://github.com/fozzini/LFS-2025-From-Scratch
+cd LFS-2025-From-Scratch
+./scripts/version-check.sh
+```
 
-## 🇫🇷 Structure du projet
+## Contenu / Contents
 
-| Dossier | Description |
-|----------|-------------|
-| `docs/` | Documentation complète, étape par étape (01 → 07) |
-| `scripts/` | Scripts Bash/PowerShell utilisés pour automatiser certaines étapes |
-| `logs/` | Rapports de vérification, résultats de compilation, etc. |
-| `sources/` | Liens de téléchargement et checksums des paquets LFS |
-| `screenshots/` | Captures d’écran de chaque étape |
+- `docs/` : une page par étape / one page per step
+- `scripts/` : vérification de l'hôte, création et montage de l'image / host check, image creation and mount
+- `logs/` : résultats des vérifications / check results
 
-## 🇫🇷 Progression du projet
+## Auteur / Author
 
-| Étape | Titre | Statut |
-|-------|--------|--------|
-| 1️⃣ | Préparation de l’environnement hôte | ✅ Terminé |
-| 2️⃣ | Partition et montage du disque (`/mnt/lfs`) | 🔧 En cours |
-| 3️⃣ | Construction de la Toolchain temporaire | ⏳ À venir |
-| 4️⃣ | Entrée dans le chroot et configuration du système | ⏳ À venir |
-| 5️⃣ | Compilation du système de base | ⏳ À venir |
-| 6️⃣ | Installation du noyau Linux et GRUB | ⏳ À venir |
-| 7️⃣ | Tests, nettoyage et premier démarrage | ⏳ À venir |
+Florian Foezon · [foezon.com](https://foezon.com) · [GitHub](https://github.com/fozzini)
 
-📊 **Progression globale :** 1 / 7 étapes complétées
-
-## 🇬🇧 Project Overview
-
-Welcome to **LFS-2025-From-Scratch**, a full educational project designed to build a **Linux system entirely from source code**.
-
-The goal is to understand how a GNU/Linux system works internally — from the initial toolchain to the bootloader — while documenting every step along the way.
-
-### 🎯 Project Goals
-
-- Understand the fundamentals of a Linux system  
-- Manually compile each package (GCC, Glibc, Bash, etc.)  
-- Build a stable, reproducible, and documented environment  
-- Share the complete process on GitHub  
-
-## 📖 Documentation (Docs)
-
-📖 [Étape 1 / Step 1 — Préparation de l’environnement hôte](./docs/01-host-environment.md)
-📄 [Liste des 35 outils essentiels pour LFS](docs/35-outils-LFS.md)
-
----
-
-## 🧑‍💻 Auteur / Author
-
-**Florian Foezon**  
-📍 Djeddah, KSA  
-🔗 [GitHub — FlorianFoezon](https://github.com/FlorianFoezon)
-
-## 📜 Licence / License
-
-Distributed under the **MIT License** — see [LICENSE](./LICENSE) for details.
-
----
-
-_Projet éducatif open-source — Maintenu par Florian Foezon_  
-_Educational open-source project — Maintained by Florian Foezon_
+Licence [MIT](LICENSE)

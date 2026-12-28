@@ -20,3 +20,6 @@ Thumbs.db
 # Éditeurs
 .vscode/
 .idea/
+
+# LFS disk image
+*.img
