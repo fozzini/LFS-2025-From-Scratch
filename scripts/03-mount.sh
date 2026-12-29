@@ -32,7 +32,8 @@ trap 'losetup -d "$loop"' ERR
 if command -v udevadm >/dev/null; then udevadm settle; fi
 for part in 2:lfs-boot 3:lfs-root; do
     dev=${loop}p${part%%:*}
-    if ! blkid "$dev" >/dev/null; then
+    # Empty partition: blkid knows its GPT name but finds no file system type
+    if [ -z "$(blkid -p -s TYPE -o value "$dev" || true)" ]; then
         mkfs.ext4 -q -L "${part#*:}" "$dev"
     fi
 done
