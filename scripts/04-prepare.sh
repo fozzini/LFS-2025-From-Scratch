@@ -2,6 +2,7 @@
 # Step 3a: downloads and checks the sources, creates the folders and the lfs user.
 # Usage: sudo ./04-prepare.sh            all the sources of the book
 #        sudo ./04-prepare.sh --toolchain  only what step 3 needs
+#        sudo ./04-prepare.sh --tools      only what steps 3 and 4 need
 set -euo pipefail
 LFS=${LFS:-/mnt/lfs}
 BOOK=https://www.linuxfromscratch.org/lfs/downloads/12.4
@@ -15,8 +16,12 @@ chmod a+wt "$LFS/sources"
 cd "$LFS/sources"
 wget -q -O wget-list "$BOOK/wget-list-sysv"
 wget -q -O md5sums "$BOOK/md5sums"
-if [ "${1:-}" = "--toolchain" ]; then
-    names='(binutils|gcc|mpfr|gmp|mpc|linux|glibc)-[0-9]'
+names='binutils|gcc|mpfr|gmp|mpc|linux|glibc'
+if [ "${1:-}" = "--tools" ]; then
+    names+='|m4|ncurses|bash|coreutils|diffutils|file|findutils|gawk|grep|gzip|make|patch|sed|tar|xz'
+fi
+if [ "${1:-}" = "--toolchain" ] || [ "${1:-}" = "--tools" ]; then
+    names="($names)-[0-9]"
     grep -E "/$names" wget-list > wget-list.new && mv wget-list.new wget-list
     grep -E " $names" md5sums > md5sums.new && mv md5sums.new md5sums
 fi

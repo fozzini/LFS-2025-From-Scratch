@@ -6,7 +6,7 @@ on:
 jobs:
   toolchain:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - run: shellcheck scripts/*.sh
@@ -18,11 +18,13 @@ jobs:
           ./scripts/version-check.sh
       - name: Step 2, disk
         run: |
-          ./scripts/02-create-image.sh /tmp/lfs.img 12G
+          ./scripts/02-create-image.sh /tmp/lfs.img 20G
           sudo ./scripts/03-mount.sh /tmp/lfs.img
       - name: Step 3, toolchain
         run: |
-          sudo ./scripts/04-prepare.sh --toolchain
+          sudo ./scripts/04-prepare.sh --tools
           sudo ./scripts/05-toolchain.sh
+      - name: Step 4, temporary tools
+        run: sudo ./scripts/06-temporary-tools.sh
       - name: Unmount
         run: sudo ./scripts/03-mount.sh --umount
