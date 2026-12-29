@@ -4,6 +4,8 @@
 
 🇬🇧 Building a complete Linux system from source code, following the [Linux From Scratch](https://www.linuxfromscratch.org/) book, and documenting every step.
 
+<p dir="rtl">🇸🇦 بناء نظام Linux كامل من الشيفرة المصدرية باتباع كتاب <a href="https://www.linuxfromscratch.org/">Linux From Scratch</a>، مع توثيق كل خطوة.</p>
+
 ## Avancement / Progress
 
 | Étape / Step | Statut / Status |
