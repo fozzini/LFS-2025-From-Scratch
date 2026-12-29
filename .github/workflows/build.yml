@@ -1,0 +1,28 @@
+name: build
+on:
+  push:
+    paths: ["scripts/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: shellcheck scripts/*.sh
+      - name: Step 1, host
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison gawk m4 patch perl python3 texinfo xz-utils wget
+          sudo ln -sf bash /bin/sh
+          ./scripts/version-check.sh
+      - name: Step 2, disk
+        run: |
+          ./scripts/02-create-image.sh /tmp/lfs.img 12G
+          sudo ./scripts/03-mount.sh /tmp/lfs.img
+      - name: Step 3, toolchain
+        run: |
+          sudo ./scripts/04-prepare.sh --toolchain
+          sudo ./scripts/05-toolchain.sh
+      - name: Unmount
+        run: sudo ./scripts/03-mount.sh --umount
